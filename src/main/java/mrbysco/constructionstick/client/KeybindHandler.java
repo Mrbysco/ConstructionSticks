@@ -43,7 +43,7 @@ public class KeybindHandler {
 		if (player == null) return;
 		if (StickUtil.holdingStick(player) == null) return;
 
-		boolean undoDown = KEY_UNDO.isDown();
+		boolean undoDown = KEY_UNDO.isDown() || KEY_SHOW_PREVIOUS.isDown();
 		if (undoPressed != undoDown) {
 			undoPressed = undoDown;
 			ClientPacketDistributor.sendToServer(new PacketQueryUndo(undoPressed));
