@@ -8,13 +8,12 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber(Dist.CLIENT)
 public class ClientHandler {
-	public static final DeferredRegister<SelectItemModelProperty.Type<?, ?>> ITEM_MODEL_PROPERTIES = new DeferredClientRegister<>(ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, ConstructionStick.MOD_ID);
+	public static final DeferredRegister<SelectItemModelProperty.Type<?, ?>> ITEM_MODEL_PROPERTIES = DeferredRegister.create(ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, ConstructionStick.MOD_ID);
 
 	public static final DeferredHolder<?, ?> STICK_UPGRADE = ITEM_MODEL_PROPERTIES.register("stick_upgrade", () -> SelectStickUpgrade.TYPE);
 
