@@ -16,8 +16,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -50,10 +48,6 @@ public class ConstructionStick {
 
 		// Config setup
 		container.registerConfig(ModConfig.Type.STARTUP, ConstructionConfig.SPEC);
-
-		if (dist.isClient()) {
-			container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-		}
 	}
 
 	private void commonSetup(final FMLCommonSetupEvent event) {

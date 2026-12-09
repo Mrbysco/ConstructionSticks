@@ -61,19 +61,19 @@ public class RecipeGenerator extends RecipeProvider {
 		templateRecipe(output, ModItems.TEMPLATE_ANGEL.get(), IngredientPredicate.fromTag(items, Tags.Items.FEATHERS), IngredientPredicate.fromTag(items, Tags.Items.INGOTS_GOLD));
 		templateRecipe(output, ModItems.TEMPLATE_DESTRUCTION.get(), IngredientPredicate.fromItem(items, Items.TNT), IngredientPredicate.fromItem(items, Items.DIAMOND_PICKAXE));
 		templateRecipe(output, ModItems.TEMPLATE_REPLACEMENT.get(), IngredientPredicate.fromTag(items, Tags.Items.ENDER_PEARLS), IngredientPredicate.fromItem(items, Items.SCULK));
-		templateRecipe(output, ModItems.TEMPLATE_UNBREAKABLE.get(), IngredientPredicate.fromTag(items, Tags.Items.NETHER_STARS), IngredientPredicate.fromTag(items, Tags.Items.OBSIDIANS_CRYING));
+		templateRecipe(output, ModItems.TEMPLATE_UNBREAKABLE.get(), IngredientPredicate.fromTag(items, Tags.Items.NETHER_STARS), IngredientPredicate.fromTag(items, Tags.BlockItems.OBSIDIANS_CRYING.item()));
 		templateRecipe(output, ModItems.TEMPLATE_BATTERY.get(), IngredientPredicate.fromItem(items, Items.POTATO), IngredientPredicate.fromTag(items, Tags.Items.DUSTS_REDSTONE));
 
 		templateUpgradeRecipe(output, ModItems.TEMPLATE_ANGEL, IngredientPredicate.fromTag(items, Tags.Items.FEATHERS), ModDataComponents.ANGEL, true);
-		templateUpgradeRecipe(output, ModItems.TEMPLATE_DESTRUCTION, IngredientPredicate.fromTag(items, Tags.Items.STORAGE_BLOCKS_REDSTONE), ModDataComponents.DESTRUCTION, true);
+		templateUpgradeRecipe(output, ModItems.TEMPLATE_DESTRUCTION, IngredientPredicate.fromTag(items, Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item()), ModDataComponents.DESTRUCTION, true);
 		templateUpgradeRecipe(output, ModItems.TEMPLATE_REPLACEMENT, IngredientPredicate.fromTag(items, Tags.Items.ENDER_PEARLS), ModDataComponents.REPLACEMENT, true);
-		templateUpgradeRecipe(output, ModItems.TEMPLATE_UNBREAKABLE, IngredientPredicate.fromTag(items, Tags.Items.OBSIDIANS_CRYING), ModDataComponents.UNBREAKABLE, true);
-		templateUpgradeRecipe(output, ModItems.TEMPLATE_BATTERY, IngredientPredicate.fromTag(items, Tags.Items.STORAGE_BLOCKS_COPPER), ModDataComponents.BATTERY_ENABLED, true);
+		templateUpgradeRecipe(output, ModItems.TEMPLATE_UNBREAKABLE, IngredientPredicate.fromTag(items, Tags.BlockItems.OBSIDIANS_CRYING.item()), ModDataComponents.UNBREAKABLE, true);
+		templateUpgradeRecipe(output, ModItems.TEMPLATE_BATTERY, IngredientPredicate.fromTag(items, Tags.BlockItems.STORAGE_BLOCKS_COPPER.item()), ModDataComponents.BATTERY_ENABLED, true);
 	}
 
 	private void stickRecipe(RecipeOutput output, DeferredItem<ItemStick> stick, IngredientPredicate material) {
 		SmithingTransformRecipeBuilder.smithing(
-						Ingredient.of(ModItems.STICK_TEMPLATE), tag(Tags.Items.RODS_WOODEN), material.ingredient(),
+						Ingredient.of(ModItems.STICK_TEMPLATE.asItem()), tag(Tags.Items.RODS_WOODEN), material.ingredient(),
 						RecipeCategory.TOOLS, stick.get()
 				)
 				.unlocks("has_item", inventoryTrigger(material.predicate()))
@@ -86,7 +86,7 @@ public class RecipeGenerator extends RecipeProvider {
 			ItemStackTemplate stack = new ItemStackTemplate(stickHolder,
 					DataComponentPatch.builder().set(component.get(), defaultValue).build()
 			);
-			SmithingApplyUpgradeRecipeBuilder.smithing(Ingredient.of(template.get()), Ingredient.of(stickHolder),
+			SmithingApplyUpgradeRecipeBuilder.smithing(Ingredient.of(template.get()), Ingredient.of(stickHolder.asItem()),
 							item1.ingredient(), RecipeCategory.TOOLS, stack, template.get().getRegistryName())
 					.unlocks("has_template", has(template.get()))
 					.unlocks("has_stick", has(template.get()))
@@ -100,7 +100,7 @@ public class RecipeGenerator extends RecipeProvider {
 		shaped(RecipeCategory.MISC, template)
 				.define('O', item1.ingredient())
 				.define('X', item2.ingredient())
-				.define('#', Tags.Items.GLASS_BLOCKS)
+				.define('#', Tags.BlockItems.GLASS_BLOCKS.item())
 				.pattern(" #X")
 				.pattern("#O#")
 				.pattern("X# ")

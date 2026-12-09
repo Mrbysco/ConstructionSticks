@@ -17,7 +17,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
@@ -112,8 +112,8 @@ public class StickJob {
 
 		// Play place sound
 		if (!placeSnapshots.isEmpty()) {
-			SoundType sound = placeSnapshots.getFirst().getBlockState().getSoundType();
-			level.playSound(null, player.blockPosition(), sound.getPlaceSound(), SoundSource.BLOCKS, sound.volume, sound.pitch);
+			BlockSoundSet sound = placeSnapshots.getFirst().getBlockState().getSounds(level);
+			level.playSound(null, player.blockPosition(), sound.placeSound().get(), SoundSource.BLOCKS, sound.volume(), sound.pitch());
 
 			// Add to job history for undo
 			ConstructionStick.undoHistory.add(player, level, placeSnapshots);
