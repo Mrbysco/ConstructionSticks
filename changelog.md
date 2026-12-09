@@ -1,1 +1,1 @@
-* Update to 26.3
+* Fix show previous keybind not properly showing a green outline
